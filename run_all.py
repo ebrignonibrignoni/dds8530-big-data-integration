@@ -1,4 +1,4 @@
-"""End-to-end lab: sources -> ingest -> clean -> Spark -> integrate -> stream -> visualize."""
+"""End-to-end pipeline: sources -> ingest -> clean -> Spark -> integrate -> stream -> visualize."""
 import json
 import subprocess
 import sys

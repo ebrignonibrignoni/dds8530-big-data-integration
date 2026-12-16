@@ -13,7 +13,7 @@
 - Benchmarks pandas, Dask, Spark RDD and Spark DataFrame at 1x, 4x and 10x volume to pick the right engine for the scale
 - Streams records in real time through Kafka into Spark Structured Streaming, scored against curated ground truth
 
-This lab integrates the **monitor** vertical of the Alaska benchmark (Crescenzi et al., 2021): **16,662 product listings from 26 e-commerce websites, described by 1,687 distinct attribute names**, with curated ground truth for schema matching (87 target attributes, 1,026 labeled source attributes) and entity resolution (232 real-world monitors, 2,273 labeled listings).
+This project integrates the **monitor** vertical of the Alaska benchmark (Crescenzi et al., 2021): **16,662 product listings from 26 e-commerce websites, described by 1,687 distinct attribute names**, with curated ground truth for schema matching (87 target attributes, 1,026 labeled source attributes) and entity resolution (232 real-world monitors, 2,273 labeled listings).
 
 ![Architecture](docs/architecture.png)
 
@@ -38,7 +38,7 @@ pytest -v
 python run_all.py                                     # downloads Alaska, runs every stage
 ```
 
-Without `MONGO_URI` the MongoDB step uses an in-memory mongomock database, and without `KAFKA_BOOTSTRAP` the streaming step is skipped. The GitHub Actions workflow (`.github/workflows/lab.yml`) starts real **PostgreSQL 16, MongoDB 7 and Apache Kafka 3.8** service containers and runs the complete lab, including streaming, on every push. Figures and `results/summary.json` are uploaded as a build artifact.
+Without `MONGO_URI` the MongoDB step uses an in-memory mongomock database, and without `KAFKA_BOOTSTRAP` the streaming step is skipped. The GitHub Actions workflow (`.github/workflows/pipeline.yml`) starts real **PostgreSQL 16, MongoDB 7 and Apache Kafka 3.8** service containers and runs the complete lab, including streaming, on every push. Figures and `results/summary.json` are uploaded as a build artifact.
 
 ## Key results (GitHub Actions run with PostgreSQL 16, MongoDB 7 and Kafka 3.8; see results/summary.json)
 
@@ -53,7 +53,7 @@ Without `MONGO_URI` the MongoDB step uses an in-memory mongomock database, and w
 | Ground-truth issues found | 60 duplicate rows; 9 listings assigned to two entities |
 | Kafka to Spark Structured Streaming | 3,000 messages in one micro-batch, 2.12 s (about 1,412 messages per second) |
 | Same aggregation at 10x volume (4.27 M rows) | Dask 0.42 s, Spark DataFrame 0.60 s, pandas 0.87 s, Spark RDD 12.29 s |
-| Full lab run time | 77.4 s (Spark jobs and benchmark 54.6 s) |
+| Full pipeline run time | 77.4 s (Spark jobs and benchmark 54.6 s) |
 
 ## Figures
 
@@ -66,10 +66,6 @@ Without `MONGO_URI` the MongoDB step uses an in-memory mongomock database, and w
 ## Source
 
 Crescenzi, V., De Angelis, A., Firmani, D., Mazzei, M., Merialdo, P., Piai, F., & Srivastava, D. (2021). *Alaska: A flexible benchmark for data integration tasks* (arXiv:2101.11259). https://arxiv.org/abs/2101.11259. Data: https://github.com/merialdo/research.alaska
-
-## Academic context
-
-Built by C. Elizabeth Brignoni Brignoni as part of doctoral coursework (DDS-8530 Big Data Integration, National University, PhD in Technology Management, Data Science Specialization).
 
 ## About the author
 

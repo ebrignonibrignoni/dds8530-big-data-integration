@@ -1,6 +1,17 @@
-# Big Data Integration Techniques: Alaska Monitor Benchmark
+# Multi-Source Data Integration at Scale
 
-DDS-8530 Big Data Integration, Week 6. Author: C. Elizabeth Brignoni Brignoni.
+**Schema matching, entity resolution and streaming across MongoDB, SQL, Spark and Kafka**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white) ![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white) ![Dask](https://img.shields.io/badge/Dask-FC6E6B?style=flat-square)
+
+**Business question:** how do you turn thousands of inconsistent records from dozens of systems into one trustworthy view?
+
+## At a glance
+
+- Integrates **16,662** product records from **26** sources described by **1,687** different attribute names, split across MongoDB and SQL
+- Recovers **6,773** missing brand values and **3,778** missing screen sizes from free text, and flags **602** duplicate records
+- Benchmarks pandas, Dask, Spark RDD and Spark DataFrame at 1x, 4x and 10x volume to pick the right engine for the scale
+- Streams records in real time through Kafka into Spark Structured Streaming, scored against curated ground truth
 
 This lab integrates the **monitor** vertical of the Alaska benchmark (Crescenzi et al., 2021): **16,662 product listings from 26 e-commerce websites, described by 1,687 distinct attribute names**, with curated ground truth for schema matching (87 target attributes, 1,026 labeled source attributes) and entity resolution (232 real-world monitors, 2,273 labeled listings).
 
@@ -55,6 +66,10 @@ Without `MONGO_URI` the MongoDB step uses an in-memory mongomock database, and w
 ## Source
 
 Crescenzi, V., De Angelis, A., Firmani, D., Mazzei, M., Merialdo, P., Piai, F., & Srivastava, D. (2021). *Alaska: A flexible benchmark for data integration tasks* (arXiv:2101.11259). https://arxiv.org/abs/2101.11259. Data: https://github.com/merialdo/research.alaska
+
+## Academic context
+
+Built by C. Elizabeth Brignoni Brignoni as part of doctoral coursework (DDS-8530 Big Data Integration, National University, PhD in Technology Management, Data Science Specialization).
 
 ## About the author
 

@@ -38,7 +38,7 @@ pytest -v
 python run_all.py                                     # downloads Alaska, runs every stage
 ```
 
-Without `MONGO_URI` the MongoDB step uses an in-memory mongomock database, and without `KAFKA_BOOTSTRAP` the streaming step is skipped. The GitHub Actions workflow (`.github/workflows/pipeline.yml`) starts real **PostgreSQL 16, MongoDB 7 and Apache Kafka 3.8** service containers and runs the complete lab, including streaming, on every push. Figures and `results/summary.json` are uploaded as a build artifact.
+Without `MONGO_URI` the MongoDB step uses an in-memory mongomock database, and without `KAFKA_BOOTSTRAP` the streaming step is skipped. The GitHub Actions workflow (`.github/workflows/pipeline.yml`) starts real **PostgreSQL 16, MongoDB 7 and Apache Kafka 3.8** service containers and runs the complete pipeline, including streaming, on every push. Figures and `results/summary.json` are uploaded as a build artifact.
 
 ## Key results (GitHub Actions run with PostgreSQL 16, MongoDB 7 and Kafka 3.8; see results/summary.json)
 
